@@ -1,30 +1,22 @@
 # Number Guess Game
 
-A command-line Python number guessing game featuring multi-user profiles, persistent JSON save data, automatic profile recovery, and a local leaderboard.
+A command-line Python guessing game where you try to find the secret number in as few guesses as possible, complete with player profiles, saved stats, and a local leaderboard.
 
 ## Features
 
-- **Smart Input Validation:** Safely handles non-numeric text, rounds decimal inputs to the nearest integer, and enforces bounds between `0` and `100`.
-- **Multi-User Profiles:** Prompts for a username on launch so multiple players on the same device can track their own stats independently.
-- **Persistent JSON Storage:** Automatically creates a local `game_stats.json` file in the same directory as `main.py` to save best scores, total plays, and total guesses across sessions.
-- **Self-Healing Save System:** Automatically migrates older profiles to include new default keys and repairs missing or corrupted profile fields without wiping other players' data.
-- **Multi-Player Leaderboard:** Ranks all local players from lowest (best) guess count to highest at the end of a session, including average guesses and total plays.
+- **Multi-Player Profiles:** Enter your username when the game starts to track your own personal stats separately from other players on the same computer.
+- **Saved Progress:** Automatically remembers your best score, total games played, and average guesses every time you come back.
+- **Local Leaderboard:** Compares all players on your device at the end of a session, ranked from fewest guesses to most.
+- **Forgiving Controls:** Accepts decimals (automatically rounding them to the nearest whole number) and won't penalize you if you accidentally type invalid text or an out-of-range number.
 
-## How to Run
+## How to Play
 
-1. Make sure you have **Python 3** installed on your computer.
-2. Clone this repository or download `main.py`:
-   ```bash
-   git clone https://github.com
-   cd Number-Guess-Game
-   ```
-3. Run the game:
+1. Make sure **Python 3** is installed on your computer.
+2. Download or clone this repository and run the game:
    ```bash
    python3 main.py
    ```
-4. Enter a username when prompted and guess a number from **0 to 100**.
-
-## Save Data (`game_stats.json`)
-
-- No save file is included in this repository—`game_stats.json` is generated automatically the first time you play.
-- If you manually edit `game_stats.json` and introduce a syntax error, the program will alert you and exit safely so your existing data isn't overwritten.
+3. Type in a **username** to load your profile (or create a new one automatically).
+4. Guess a whole number between **0 and 100**.
+5. Use the **"too low"** and **"too high"** hints to narrow down the secret number in as few tries as possible.
+6. After winning, choose whether to play another round or quit to view your session stats and the overall leaderboard.
